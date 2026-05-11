@@ -1,0 +1,61 @@
+Algorithm
+Load dataset
+Apply K-Means clustering
+Apply EM clustering (Gaussian Mixture)
+
+CODE:
+
+from sklearn.datasets import load_iris
+from sklearn.cluster import KMeans
+from sklearn.mixture import GaussianMixture
+
+x=load_iris().data
+
+k=KMeans(n_clusters=3)
+
+k.fit(x)
+
+e=GaussianMixture(n_components=3)
+
+e.fit(x)
+
+print("KMeans:\n",k.labels_)
+print("EM:\n",e.predict(x))
+
+OUTPUT:
+
+KMeans:
+[0 0 0 1 1 2 ...]
+
+EM:
+[1 1 1 0 0 2 ...]
+
+
+
+Possible Viva Questions
+What is clustering?
+
+Grouping similar data.
+
+What is K-Means?
+
+Partition-based clustering algorithm.
+
+What is EM algorithm?
+
+Expectation Maximization clustering algorithm.
+
+Difference between K-Means and EM?
+K-Means → hard clustering
+EM → probabilistic clustering
+What is centroid?
+
+Center of cluster.
+
+Which dataset is used?
+
+Iris dataset.
+
+What is unsupervised learning?
+
+Learning without labels.
