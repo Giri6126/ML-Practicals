@@ -1,0 +1,66 @@
+Algorithm
+Import dataset
+Create Bayesian Network structure
+Train the model
+Predict corona infection
+
+CODE:
+
+import pandas as pd
+from pgmpy.models import BayesianNetwork
+from pgmpy.estimators import MaximumLikelihoodEstimator
+
+data=pd.read_csv("corona.csv")
+
+model=BayesianNetwork([
+('Fever','Corona'),
+('Cough','Corona')
+])
+
+model.fit(data,
+estimator=MaximumLikelihoodEstimator)
+
+print(model.nodes())
+
+CSV FILE:
+
+Fever,Cough,Corona
+Yes,Yes,Yes
+Yes,No,Yes
+No,Yes,No
+No,No,No
+
+OUTPUT:
+
+['Fever', 'Corona', 'Cough']
+
+
+
+Possible Viva Questions
+What is Bayesian Network?
+
+Probabilistic graphical model.
+
+What does the network represent?
+
+Relationship between variables.
+
+What is a node?
+
+Represents a variable.
+
+What is an edge?
+
+Represents dependency between variables.
+
+Which estimator is used?
+
+Maximum Likelihood Estimator.
+
+What is probabilistic model?
+
+Model based on probabilities.
+
+What is diagnosis?
+
+Predicting disease from symptoms.

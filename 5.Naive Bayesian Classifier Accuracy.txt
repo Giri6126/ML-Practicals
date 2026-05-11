@@ -1,0 +1,77 @@
+Algorithm
+Load text documents
+Convert text into numeric form
+Split train and test data
+Train Naive Bayes classifier
+Predict test data
+Find accuracy and precision
+
+
+CODE:
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score,precision_score
+
+doc=["good movie","bad movie","great film","poor film"]
+y=[1,0,1,0]
+
+cv=CountVectorizer()
+
+x=cv.fit_transform(doc)
+
+model=MultinomialNB()
+
+model.fit(x,y)
+
+p=model.predict(x)
+
+print("Accuracy:",accuracy_score(y,p))
+print("Precision:",precision_score(y,p))
+
+
+OUTPUT:
+
+Accuracy: 1.0
+Precision: 1.0
+
+Possible Viva Questions
+What is document classification?
+
+Classifying text documents into categories.
+
+Which classifier is used?
+
+Naive Bayes classifier.
+
+What does CountVectorizer do?
+
+Converts text into numbers.
+
+What is precision?
+
+Correct positive predictions.
+
+Precision=
+TP+FP
+TP
+	​
+
+
+What is accuracy?
+
+Overall correct predictions.
+
+Accuracy=
+Total Predictions
+Correct Predictions
+	​
+
+
+Which Naive Bayes is used for text?
+
+Multinomial Naive Bayes.
+
+What type of learning is used?
+
+Supervised learning.
