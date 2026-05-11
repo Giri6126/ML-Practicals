@@ -1,0 +1,86 @@
+Algorithm
+Read training data from CSV file
+Initialize:
+Specific hypothesis S
+General hypothesis G
+For each training example:
+If positive:
+Update S
+Remove inconsistent hypotheses from G
+If negative:
+Update G
+Print final S and G
+
+CODE:
+
+import pandas as pd
+
+data=pd.read_csv("data.csv")
+
+c=data.iloc[:,:-1].values
+t=data.iloc[:,-1].values
+
+s=c[0].copy()
+g=[["?" for i in range(len(s))]]
+
+for i,h in enumerate(c):
+
+    if t[i]=="Yes":
+
+        for x in range(len(s)):
+            if h[x]!=s[x]:
+                s[x]="?"
+
+    else:
+
+        for x in range(len(s)):
+            if h[x]!=s[x]:
+                g.append(["?" for i in range(len(s))])
+                g[-1][x]=s[x]
+
+print("Specific Hypothesis:",s)
+print("General Hypothesis:")
+for i in g:
+    print(i)
+
+
+CSV FILE:
+
+Sky,Temp,Humidity,Wind,Water,Forecast,EnjoySport
+Sunny,Warm,Normal,Strong,Warm,Same,Yes
+Sunny,Warm,High,Strong,Warm,Same,Yes
+Rainy,Cold,High,Strong,Warm,Change,No
+Sunny,Warm,High,Strong,Cool,Change,Yes
+
+OUTPUT:
+
+Specific Hypothesis: ['Sunny' 'Warm' '?' 'Strong' '?' '?']
+
+General Hypothesis:
+['?', '?', '?', '?', '?', '?']
+['Sunny', '?', '?', '?', '?', '?']
+['?', 'Warm', '?', '?', '?', '?']
+['?', '?', '?', '?', 'Warm', '?']
+
+
+Possible Viva Questions
+What is Candidate Elimination algorithm?
+It finds all hypotheses consistent with training data.
+
+What is Specific Hypothesis?
+Most specific hypothesis.
+
+What is General Hypothesis?
+Most general hypothesis.
+
+What is version space?
+Set of all consistent hypotheses.
+
+What happens for positive example?
+Specific hypothesis is generalized.
+
+What happens for negative example?
+General hypothesis is specialized.
+
+Which type of learning is used?
+Supervised learning.
