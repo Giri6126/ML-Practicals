@@ -1,0 +1,56 @@
+Algorithm:
+Import dataset
+Convert categorical data into numbers
+Train Decision Tree using ID3 (entropy)
+Predict new sample
+Print result
+
+CODE:
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+data=pd.read_csv("data.csv")
+
+x=data.iloc[:,:-1]
+y=data.iloc[:,-1]
+
+le=LabelEncoder()
+
+for i in x.columns:
+    x[i]=le.fit_transform(x[i])
+
+y=le.fit_transform(y)
+
+model=DecisionTreeClassifier(criterion="entropy")
+
+model.fit(x,y)
+
+print(model.predict([[1,2,0,1]]))
+
+CSV FILE:
+
+Outlook,Temp,Humidity,Wind,Play
+Sunny,Hot,High,Weak,No
+Sunny,Hot,High,Strong,No
+Overcast,Hot,High,Weak,Yes
+Rain,Mild,High,Weak,Yes
+Rain,Cool,Normal,Weak,Yes
+
+Possible Viva Questions
+What is ID3 algorithm?
+A decision tree algorithm based on entropy.
+What is entropy?
+Measure of impurity.
+Entropy=−∑pilog⁡2piEntropy=-\sum p_i\log_2 p_iEntropy=−∑pi​log2​pi​
+What is information gain?
+Reduction in entropy after splitting.
+Which criterion is used in ID3?
+Entropy.
+What is Decision Tree?
+Tree-based classification model.
+What is supervised learning?
+Learning using labeled data.
+Why use LabelEncoder?
+To convert categorical values into numbers.
